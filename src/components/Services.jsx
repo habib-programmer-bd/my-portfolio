@@ -1,32 +1,22 @@
 import { motion } from "framer-motion";
-import { FaCode, FaBug, FaPlug, FaTrophy, FaPaintBrush } from "react-icons/fa";
+import { FaLaptopCode, FaLayerGroup, FaBolt } from "react-icons/fa";
 import "./Services.css";
 
 const services = [
   {
-    icon: <FaCode />,
+    icon: <FaLaptopCode />,
     title: "Web Application Development",
-    desc: "Building responsive, full-stack web applications from scratch — clean architecture, real functionality.",
+    desc: "Building responsive, functional web applications using React.js with clean structure and modern UI.",
   },
   {
-    icon: <FaPlug />,
-    title: "API Development",
-    desc: "Designing and building REST APIs with Django, ready to power web or mobile applications.",
+    icon: <FaLayerGroup />,
+    title: "Landing Page & Portfolio Design",
+    desc: "Designing and developing sleek, animated landing pages and portfolio websites that leave an impression.",
   },
   {
-    icon: <FaBug />,
-    title: "Bug Fixing & Code Review",
-    desc: "Diagnosing issues, cleaning up messy code, and improving performance in existing projects.",
-  },
-  {
-    icon: <FaTrophy />,
-    title: "Competitive Programming Mentoring",
-    desc: "Helping beginners build strong DSA foundations and problem-solving speed for contests & interviews.",
-  },
-  {
-    icon: <FaPaintBrush />,
-    title: "UI/UX to Code Conversion",
-    desc: "Turning Figma designs and mockups into pixel-accurate, responsive, working front-end code.",
+    icon: <FaBolt />,
+    title: "AI-Assisted Rapid Development",
+    desc: "Using AI-assisted 'vibe coding' workflows to turn ideas into working products faster, without sacrificing quality.",
   },
 ];
 
@@ -35,16 +25,14 @@ const cardVariant = {
   visible: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.12, ease: "easeOut" },
+    transition: { duration: 0.6, delay: i * 0.15, ease: "easeOut" },
   }),
 };
 
 const Services = () => {
   return (
     <section className="services" id="services">
-      <div className="glow-orb orb1"></div>
-      <div className="glow-orb orb2"></div>
-      <div className="glow-orb orb3"></div>
+      <div className="mesh-bg"></div>
 
       <div className="services-container">
         <motion.p
@@ -74,8 +62,8 @@ const Services = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          From building applications to mentoring problem solvers — here's
-          how I can help.
+          Real skills, honestly presented — here's what I can genuinely build
+          for you right now.
         </motion.p>
 
         <div className="services-grid">
