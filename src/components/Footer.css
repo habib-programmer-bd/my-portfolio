@@ -13,9 +13,64 @@
     transform: translateX(-50%);
     width: 500px;
     height: 300px;
-    background: radial-gradient(circle, rgba(123, 92, 255, 0.25), transparent 70%);
+    background: radial-gradient(circle, rgba(123, 92, 255, 0.28), transparent 70%);
     filter: blur(60px);
+    animation: fGlowPulse 8s ease-in-out infinite;
     pointer-events: none;
+}
+
+@keyframes fGlowPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+/* floating particles */
+.footer::before,
+.footer::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #a78bfa;
+    filter: blur(1px);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.footer::before {
+    left: 12%;
+    top: 20%;
+    animation: fFloat 9s ease-in-out infinite;
+}
+
+.footer::after {
+    right: 18%;
+    top: 35%;
+    animation: fFloat 11s ease-in-out infinite reverse;
+}
+
+@keyframes fFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translateY(-30px);
+        opacity: 0.8;
+    }
 }
 
 .footer-container {
@@ -35,6 +90,11 @@
 .footer-logo {
     height: 55px;
     margin-bottom: 18px;
+    transition: transform 0.4s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.06) rotate(-2deg);
 }
 
 .footer-brand p {
@@ -52,6 +112,7 @@
 }
 
 .footer-socials a {
+    position: relative;
     width: 40px;
     height: 40px;
     display: flex;
@@ -61,22 +122,53 @@
     border: 1px solid #22222e;
     border-radius: 10px;
     color: #cfcfcf;
-    transition: all 0.3s ease;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+.footer-socials a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #7b5cff, transparent 70%);
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.footer-socials a:hover::before {
+    opacity: 0.5;
+    transform: scale(1.5);
 }
 
 .footer-socials a:hover {
     background: #7b5cff;
     border-color: #7b5cff;
     color: #fff;
-    transform: translateY(-4px);
+    transform: translateY(-6px) rotate(-6deg);
+    box-shadow: 0 10px 25px rgba(123, 92, 255, 0.4);
 }
 
 .footer-links h4,
 .footer-contact h4 {
+    position: relative;
     color: #fff;
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 22px;
+    display: inline-block;
+}
+
+.footer-links h4::after,
+.footer-contact h4::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: #7b5cff;
+    border-radius: 2px;
 }
 
 .footer-links ul,
@@ -112,6 +204,11 @@
     color: #7b5cff;
     font-size: 14px;
     flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.footer-contact li:hover svg {
+    transform: scale(1.2);
 }
 
 .footer-contact a {
@@ -125,9 +222,32 @@
 }
 
 .footer-divider {
+    position: relative;
     height: 1px;
     background: #1c1c28;
     margin-bottom: 26px;
+    overflow: hidden;
+}
+
+.footer-divider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #7b5cff, transparent);
+    animation: divSweep 4s ease-in-out infinite;
+}
+
+@keyframes divSweep {
+    0% {
+        left: -30%;
+    }
+
+    100% {
+        left: 130%;
+    }
 }
 
 .footer-bottom {
@@ -151,12 +271,28 @@
     border-radius: 50%;
     color: #fff;
     cursor: pointer;
+    animation: scrollBounce 2.5s ease-in-out infinite;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 0 0 0 rgba(123, 92, 255, 0.4);
+    }
+
+    50% {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(123, 92, 255, 0.3);
+    }
+}
+
 .scroll-top:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(123, 92, 255, 0.4);
+    animation-play-state: paused;
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 12px 28px rgba(123, 92, 255, 0.5);
 }
 
 @media (max-width: 900px) {

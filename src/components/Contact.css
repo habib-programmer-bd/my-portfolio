@@ -11,11 +11,11 @@
     inset: -20%;
     z-index: 0;
     background:
-        radial-gradient(circle at 25% 25%, rgba(123, 92, 255, 0.3), transparent 40%),
-        radial-gradient(circle at 75% 30%, rgba(78, 59, 255, 0.25), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.2), transparent 40%);
+        radial-gradient(circle at 25% 25%, rgba(123, 92, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 75% 30%, rgba(78, 59, 255, 0.3), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.25), transparent 40%);
     filter: blur(70px);
-    animation: meshMove 20s ease-in-out infinite;
+    animation: meshMove 18s ease-in-out infinite;
     pointer-events: none;
 }
 
@@ -27,11 +27,11 @@
     }
 
     33% {
-        transform: translate(3%, 4%) scale(1.1) rotate(6deg);
+        transform: translate(4%, 5%) scale(1.15) rotate(8deg);
     }
 
     66% {
-        transform: translate(-3%, -2%) scale(0.95) rotate(-5deg);
+        transform: translate(-4%, -3%) scale(0.9) rotate(-6deg);
     }
 }
 
@@ -52,6 +52,7 @@
     opacity: 0.5;
     filter: blur(1px);
     animation: cFloat linear infinite;
+    box-shadow: 0 0 8px #a78bfa;
 }
 
 .cp1 {
@@ -126,12 +127,13 @@
 
 @keyframes cFloat {
     0% {
-        transform: translateY(100%);
+        transform: translateY(100%) scale(0.5);
         opacity: 0;
     }
 
     10% {
-        opacity: 0.6;
+        opacity: 0.7;
+        transform: translateY(80%) scale(1);
     }
 
     90% {
@@ -139,7 +141,7 @@
     }
 
     100% {
-        transform: translateY(-800px);
+        transform: translateY(-800px) scale(0.6);
         opacity: 0;
     }
 }
@@ -164,12 +166,28 @@
 .section-heading {
     font-size: 42px;
     font-weight: 800;
-    color: #fff;
     margin-bottom: 16px;
+    background: linear-gradient(90deg, #fff, #a78bfa, #7b5cff, #fff);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shineText 6s linear infinite;
+}
+
+@keyframes shineText {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 300% center;
+    }
 }
 
 .section-heading span {
     color: #7b5cff;
+    -webkit-text-fill-color: #7b5cff;
 }
 
 .section-sub {
@@ -188,27 +206,55 @@
 }
 
 .contact-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     background: rgba(21, 21, 31, 0.75);
     backdrop-filter: blur(8px);
-    border: 1px solid #22222e;
     border-radius: 18px;
     padding: 32px 18px;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* rotating gradient border */
+.contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: 18px;
+    background: conic-gradient(from 0deg, #7b5cff, transparent 30%, transparent 70%, #7b5cff);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    animation: spinBorder 4s linear infinite;
+    transition: opacity 0.4s ease;
+}
+
+.contact-card:hover::before {
+    opacity: 1;
+}
+
+@keyframes spinBorder {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .contact-card:hover {
-    transform: translateY(-8px);
-    border-color: #7b5cff;
-    box-shadow: 0 20px 40px rgba(123, 92, 255, 0.25);
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 45px rgba(123, 92, 255, 0.3);
 }
 
 .contact-icon {
+    position: relative;
+    z-index: 1;
     width: 50px;
     height: 50px;
     display: flex;
@@ -219,9 +265,19 @@
     color: #7b5cff;
     font-size: 20px;
     margin-bottom: 10px;
+    transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease;
+}
+
+.contact-card:hover .contact-icon {
+    transform: scale(1.2) rotate(-8deg);
+    background: #7b5cff;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(123, 92, 255, 0.6);
 }
 
 .contact-label {
+    position: relative;
+    z-index: 1;
     color: #7b5cff;
     font-size: 12px;
     font-weight: 600;
@@ -230,6 +286,8 @@
 }
 
 .contact-value {
+    position: relative;
+    z-index: 1;
     color: #fff;
     font-size: 14px;
     font-weight: 500;
@@ -245,20 +303,61 @@
 }
 
 .cta-btn {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 15px 30px;
+    padding: 15px 32px;
     border-radius: 30px;
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .cta-btn.primary {
     background: linear-gradient(90deg, #7b5cff, #4e3bff);
     color: #fff;
+    animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(123, 92, 255, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(123, 92, 255, 0);
+    }
+}
+
+.cta-btn.primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-25deg);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -75%;
+    }
+
+    50% {
+        left: 130%;
+    }
+
+    100% {
+        left: 130%;
+    }
 }
 
 .cta-btn.secondary {
@@ -268,8 +367,8 @@
 }
 
 .cta-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 15px 30px rgba(123, 92, 255, 0.3);
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(123, 92, 255, 0.4);
 }
 
 .contact-socials {
@@ -280,13 +379,30 @@
 }
 
 .contact-socials a {
+    position: relative;
     color: #9a9aa5;
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.contact-socials a::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #7b5cff;
+    transition: width 0.35s ease, left 0.35s ease;
 }
 
 .contact-socials a:hover {
     color: #7b5cff;
-    transform: translateY(-4px);
+    transform: translateY(-5px) scale(1.15);
+}
+
+.contact-socials a:hover::after {
+    width: 100%;
+    left: 0;
 }
 
 @media (max-width: 900px) {

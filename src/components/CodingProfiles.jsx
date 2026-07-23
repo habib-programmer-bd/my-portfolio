@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { SiLeetcode, SiCodeforces, SiCodechef, SiHackerrank } from "react-icons/si";
-import { FaGavel } from "react-icons/fa";
+import { FaGavel, FaCode } from "react-icons/fa";
 import "./CodingProfiles.css";
 
 const profiles = [
@@ -33,6 +33,12 @@ const profiles = [
         icon: <FaGavel />,
         link: "https://vjudge.net/user/habib_101",
         color: "#7b5cff",
+    },
+    {
+        name: "Naukri Code360",
+        icon: <FaCode />,
+        link: "https://www.naukri.com/code360/profile/1c71d85c-4ae7-4ef6-8dce-cbd4af208712",
+        color: "#5B4FE9",
     },
 ];
 

@@ -21,11 +21,25 @@
 }
 
 @keyframes meshMove {
-  0%   { transform: translate(0%, 0%) scale(1) rotate(0deg); }
-  25%  { transform: translate(3%, 5%) scale(1.1) rotate(8deg); }
-  50%  { transform: translate(-4%, 3%) scale(0.95) rotate(-6deg); }
-  75%  { transform: translate(2%, -4%) scale(1.05) rotate(4deg); }
-  100% { transform: translate(0%, 0%) scale(1) rotate(0deg); }
+  0% {
+    transform: translate(0%, 0%) scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(3%, 5%) scale(1.1) rotate(8deg);
+  }
+
+  50% {
+    transform: translate(-4%, 3%) scale(0.95) rotate(-6deg);
+  }
+
+  75% {
+    transform: translate(2%, -4%) scale(1.05) rotate(4deg);
+  }
+
+  100% {
+    transform: translate(0%, 0%) scale(1) rotate(0deg);
+  }
 }
 
 /* ---------- Content ---------- */
@@ -48,12 +62,28 @@
 .section-heading {
   font-size: 40px;
   font-weight: 800;
-  color: #fff;
   margin-bottom: 16px;
+  background: linear-gradient(90deg, #fff, #a78bfa, #7b5cff, #fff);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shineText 6s linear infinite;
+}
+
+@keyframes shineText {
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 300% center;
+  }
 }
 
 .section-heading span {
   color: #7b5cff;
+  -webkit-text-fill-color: #7b5cff;
 }
 
 .section-sub {
@@ -71,22 +101,54 @@
 }
 
 .service-card {
+  position: relative;
   background: rgba(21, 21, 31, 0.75);
   backdrop-filter: blur(10px);
-  border: 1px solid #22222e;
   border-radius: 18px;
   padding: 40px 26px;
   text-align: left;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card {
+  border: 1px solid #22222e;
+}
+
+/* rotating gradient ring on hover */
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: 18px;
+  background: conic-gradient(from 0deg, #7b5cff, transparent 35%, transparent 65%, #7b5cff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  animation: spinRing 4s linear infinite;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::after {
+  opacity: 1;
+}
+
+@keyframes spinRing {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .service-card:hover {
   transform: translateY(-10px);
-  border-color: #7b5cff;
-  box-shadow: 0 20px 45px rgba(123, 92, 255, 0.25);
+  box-shadow: 0 20px 45px rgba(123, 92, 255, 0.3);
 }
 
 .card-icon {
+  position: relative;
   width: 56px;
   height: 56px;
   display: flex;
@@ -97,15 +159,33 @@
   color: #7b5cff;
   font-size: 22px;
   margin-bottom: 22px;
-  transition: background 0.35s ease, color 0.35s ease;
+  animation: iconFloat 3s ease-in-out infinite;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+@keyframes iconFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .service-card:hover .card-icon {
   background: #7b5cff;
   color: #fff;
+  animation-play-state: paused;
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 0 20px rgba(123, 92, 255, 0.6);
 }
 
 .service-card h3 {
+  position: relative;
+  z-index: 1;
   color: #fff;
   font-size: 17px;
   font-weight: 600;
@@ -113,14 +193,22 @@
 }
 
 .card-line {
+  position: relative;
   width: 30px;
   height: 3px;
   background: #7b5cff;
   border-radius: 2px;
   margin-bottom: 16px;
+  transition: width 0.4s ease;
+}
+
+.service-card:hover .card-line {
+  width: 60px;
 }
 
 .service-card p {
+  position: relative;
+  z-index: 1;
   color: #9a9aa5;
   font-size: 14px;
   line-height: 1.7;
@@ -130,6 +218,7 @@
   .services-grid {
     grid-template-columns: 1fr;
   }
+
   .section-heading {
     font-size: 30px;
   }
